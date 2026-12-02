@@ -1,5 +1,8 @@
 # fd-vertical-packs
-> **Constellation (萬星) product line** · the vertical-pack ecosystem of [FindData](https://www.finddatatech.cloud/products/constellation) — industry entry skills + cloud agent catalog.
+
+> **Part of the [Constellation line (寻数·萬星)](https://www.finddatatech.cloud/products/constellation)** — People connected through their agents — resident, reachable, metered services.
+>
+> [English](README.md) · [简体中文](README.zh-CN.md)
 
 Vertical pack assets for the FindData AI platform (`craw.finddatatech.cloud`) and its
 MCP registry market (`mcp.finddatatech.cloud`).
@@ -7,16 +10,17 @@ MCP registry market (`mcp.finddatatech.cloud`).
 - `skills/<name>/SKILL.md` — 42 skills (source of truth; most are registered into the
   registry and installed from the platform Store). Four are the originally documented
   industry entry points:
-  - `legal-contract-workflow` — 法律-合同 (law-bench MCP)
-  - `legal-case-workflow` — 法律-案件 (fd-legal-search-mcp when available)
-  - `stock-research-workflow` — 数据-股票 (fd-open-data-mcp + fd-cn-report)
-  - `china-macro-brief-workflow` — 数据-中国经济 (fd-open-data-mcp + fd-cn-report)
+  - `legal-contract-workflow` — legal-contract (law-bench MCP)
+  - `legal-case-workflow` — legal-case (fd-legal-search-mcp when available)
+  - `stock-research-workflow` — data-stocks (fd-open-data-mcp + fd-cn-report)
+  - `china-macro-brief-workflow` — data-China economy (fd-open-data-mcp + fd-cn-report)
 
-  三个技能**有意不登记**（2026-11-22 盘点结论）：`format-conversion-elementized`、
-  `legal-corpus-explorer`、`statute-lifecycle-tracker`。它们是 2026-11-10「识律 16 技能」
-  那批进来的完整技能，但没有任何 pack / plugin 引用它们——registry 里加进去只会给冷启动
-  增加负担。等某个 pack 收编时再注册。`agent-graph-gate` 同理：它是
-  `plugins/finddata-coding-crew/` 的组成部分，随那个 plugin 分发。
+  Three skills are **intentionally not registered** (2026-11-22 inventory conclusion):
+  `format-conversion-elementized`, `legal-corpus-explorer`, `statute-lifecycle-tracker`.
+  They arrived intact in the 2026-11-10 "Lex 16 skills" batch, but no pack / plugin
+  references them — adding them to the registry would only add cold-start load.
+  Register them when a pack adopts them. Same for `agent-graph-gate`: it is part of
+  `plugins/finddata-coding-crew/` and ships with that plugin.
 - `agents.json` — cloud agent catalog (`AGENTS_CONFIG_URL`): three chat-mode pack
   agents. Credentials are env-var references only; no secrets in this repo.
 - `registry-groups.json` — reference copy of the platform's role-visibility mapping
