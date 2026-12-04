@@ -71,7 +71,7 @@ mcp__fd-find-data-business-mcp__legal_docs_read(doc_id=<上一步返回的 doc_i
 
 标注四字段：**语料源 · 标题 · 发文机关（或制定主体） · 效力/适用状态（如有）**。
 
-效力状态说明：本通道**不保证返回效力状态**。语料命中项如需效力判定，**点名交给 `statute-validity-check`**（走 `law_search` 的 `status` 权威口径）；未取得效力状态前，一律标注 `效力状态：未核实`，**不得以语料中的表述推定其现行有效**。
+效力状态说明：本通道**不保证返回效力状态**。语料命中项如需效力判定，**点名交给 `statute-validity-check`**（走 `law_search` 的 `status` 权威口径）；未取得效力状态前，一律标注 `效力状态：未核实`，**不得以语料中的表述推定其现行有效**。命中项若带 `lifecycle_status`（`effective`/`repealed`/`pending`/`unknown`），只作线索：`unknown` 表示源站未公布效力，**不得当作有效**；`repealed` 不得援引为现行法。
 
 ## 阶段 3：跨源口径对照（本技能的核心产出）
 
