@@ -8,7 +8,7 @@ description: 刑事辩护全流程总控（识律刑事辩护套件入口技能�
   source_skill: criminal-case-os, criminal-defense-strategy
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__guide_cases_search, mcp__fd-legal-search-mcp__guide_cases_read, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read
+  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__guide_cases_search, mcp__fd-legal-search-mcp__guide_cases_read, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read
   改述说明：方法论取自上列 MIT 源（刑事案件 OS 总控的四阶段调度、六大核心原则、全局红线；辩护方案与策略路径选择的辩点矩阵/强度评估/策略选择树），数据获取与处理环节已替换为自有数据工具；源仓的目录结构、后置 hook 脚本、JSON frontmatter 与 references 外部依赖一律丢弃，只保留方法论与红线；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
 -->
@@ -87,7 +87,7 @@ description: 刑事辩护全流程总控（识律刑事辩护套件入口技能�
 
 1. **法条语义检索** —— 对每个法律争点，调 `mcp__fd-legal-search-mcp__law_semantic_search`（参数 `query` 用自然语言描述争点，如"受贿罪中为他人谋取利益的认定"；`top_k` 默认 10）取条级 chunk，逐条带 provenance（source=law_db.law_chunks_v2 / stable_id=point id / as_of=导出日期）。
 2. **条级引用解析** —— 已知条号时，调 `mcp__fd-legal-search-mcp__law_reference`（参数 `citation` 用"《刑法》第三百八十五条"形态）解析到条级定位，返回 `article.excerpt` 即条文原文。
-3. **效力核验** —— 引用为现行法前，调 `mcp__fd-find-data-business-mcp__law_search`（参数 `title_query`，`category` 可过滤法律/行政法规/地方性法规/部门规章）取得候选法规与其 `status`，再用 `mcp__fd-find-data-business-mcp__law_read`（参数取返回的 `id`）读取全文与元数据，据此作效力核验。
+3. **效力核验** —— 引用为现行法前，调 `mcp__fd-legal-search-mcp__law_search`（参数 `title_query`，`category` 可过滤法律/行政法规/地方性法规/部门规章）取得候选法规与其 `status`，再用 `mcp__fd-legal-search-mcp__law_read`（参数取返回的 `id`）读取全文与元数据，据此作效力核验。
 4. **指导案例** —— 涉及争议法律适用问题时，调 `mcp__fd-legal-search-mcp__guide_cases_search`（参数 `title_query`，可选 `doc_type`、`reference_status`）检索指导案例，命中后用 `mcp__fd-legal-search-mcp__guide_cases_read`（参数取 `case_id`）读取全文结构。
 
 **降级路径**：上述工具未连接或调用失败时，按内核第二节形态甲执行——本技能改为给出"候选法条清单"并逐条标注后继续。

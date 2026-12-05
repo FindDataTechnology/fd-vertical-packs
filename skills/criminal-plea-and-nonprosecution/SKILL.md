@@ -8,7 +8,7 @@ description: 认罪认罚与不起诉论证（识律刑事辩护套件原子技�
   source_skill: criminal-plea-bargain
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__guide_cases_search, mcp__fd-legal-search-mcp__guide_cases_read, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read
+  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__guide_cases_search, mcp__fd-legal-search-mcp__guide_cases_read, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read
   改述说明：方法论取自上列 MIT 源（认罪认罚协商策略意见书：六步执行流程、利弊分析表、三层条款、协商情景模拟与推演；不起诉意见书的法定/存疑/酌定三类路径为其调度体系内的同源产物），数据获取与处理环节已替换为自有数据工具；源仓的目录结构、hook 脚本、JSON frontmatter 与 references 外部依赖一律丢弃，只保留方法论与红线；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
 -->
@@ -110,7 +110,7 @@ Step 6  当事人知情确认（大白话版决策建议书 + 具结书程序告
 
 1. `mcp__fd-legal-search-mcp__law_semantic_search`（`query` 用自然语言描述罪名与情节，`top_k` 默认 10）做语义检索，取条级 chunk。
 2. 已知条号时用 `mcp__fd-legal-search-mcp__law_reference`（`citation` 用"《刑法》第三百八十五条"形态）解析到条级定位，`article.excerpt` 即条文原文。**条文文本以工具返回为准，禁止凭记忆改写。**
-3. **效力核验**：`mcp__fd-find-data-business-mcp__law_search`（`title_query`，可选 `category` 过滤）取候选法规与 `status`，再 `mcp__fd-find-data-business-mcp__law_read`（取返回 `id`）读全文。**`status` 非"有效"不得作为现行法引用。**
+3. **效力核验**：`mcp__fd-legal-search-mcp__law_search`（`title_query`，可选 `category` 过滤）取候选法规与 `status`，再 `mcp__fd-legal-search-mcp__law_read`（取返回 `id`）读全文。**`status` 非"有效"不得作为现行法引用。**
 4. 量刑规范性文件（最高法量刑指导意见、各省高院实施细则）同走上述 3 步；**未核实前一律标〔待核〕，不得作为幅度依据直接落数字。**
 
 ### 4.2 基准刑评估表

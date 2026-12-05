@@ -8,7 +8,7 @@ description: 劳动争议仲裁全流程（识律劳动法套件入口技能）�
   source_skill: labor-arbitration（+ labor-os 的轨道/立场识别与调度约定）
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read
+  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read
   改述说明：方法论取自上列 MIT 源（劳动争议仲裁程序的请求项固定→文书→证据目录→一裁终局判断→时限表落地五步，以及裁判者分支的中立合成与结论先行禁令；劳动法 OS 的轨道与立场继承约定），数据获取与处理环节已替换为自有数据工具；
   源仓的 `intermediate/` 目录产物、`_archive/labor-os-state.json` 状态文件、`references/*.md` 外部依赖、`md2word` 后置 hook 与 JSON frontmatter 一律丢弃，只保留方法论与红线；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
@@ -55,7 +55,7 @@ description: 劳动争议仲裁全流程（识律劳动法套件入口技能）�
 
 1. **法条语义检索** —— 对每个法律争点调 `mcp__fd-legal-search-mcp__law_semantic_search`（参数 `query` 用自然语言描述争点，如"用人单位以客观情况发生重大变化解除未提前三十日通知的后果"；`top_k` 默认 10）取条级 chunk，逐条带 provenance（source / stable_id / as_of）。
 2. **条级引用解析** —— 已知条号时调 `mcp__fd-legal-search-mcp__law_reference`（参数 `citation` 用"《中华人民共和国劳动合同法》第四十七条"形态），返回 `article.excerpt` 即条文原文。
-3. **效力核验** —— 引用为现行法前，调 `mcp__fd-find-data-business-mcp__law_search`（参数 `title_query`，`category` 可过滤法律/行政法规/地方性法规/部门规章）取得候选法规及其 `status`，再用 `mcp__fd-find-data-business-mcp__law_read`（参数取返回的 `id`）读取全文与元数据。
+3. **效力核验** —— 引用为现行法前，调 `mcp__fd-legal-search-mcp__law_search`（参数 `title_query`，`category` 可过滤法律/行政法规/地方性法规/部门规章）取得候选法规及其 `status`，再用 `mcp__fd-legal-search-mcp__law_read`（参数取返回的 `id`）读取全文与元数据。
 4. **类案检索** —— 调 `mcp__fd-legal-search-mcp__wenshu_search`（参数 `title_query`，可用 `doc_type`、`province`、`start_year`、`end_year` 过滤，`limit` 默认 50）检索裁判文书（案号内嵌于标题，直接搜案号亦可）；命中后用 `mcp__fd-legal-search-mcp__wenshu_read`（参数取 `doc_id`）读取全文。
 
 **换搜四组关键词（本技能落地口径，每组留痕后再进下一组）**：① 请求项 + 解除事由（如"违法解除 客观情况发生重大变化"）② 请求项 + 计算争点（如"经济补偿 月工资 计算基数"）③ 请求项 + 程序争点（如"二倍工资 仲裁时效"）④ 同地区同类（配合 `province` 参数，如"浙江 违法解除 赔偿金"）。仅以单一关键词组命中过少时自动换下一组重搜。

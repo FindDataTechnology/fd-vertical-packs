@@ -8,7 +8,7 @@ description: 中国法合同审查。判定合同适用中国大陆法后，加�
   source_skill: contract-review（+ document-fill 取材：闭世界取证与逐字摘录纪律）
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_reference（条级引用解析）、mcp__fd-legal-search-mcp__law_semantic_search（法条语义检索）、mcp__fd-find-data-business-mcp__law_search / mcp__fd-find-data-business-mcp__law_read（法规全文与效力状态）、mcp__fd-legal-search-mcp__wenshu_search / mcp__fd-legal-search-mcp__wenshu_read（类案）、law-bench 条款装配与三重评审工具面（按 tool_search 确认后调用）
+  data_binding: mcp__fd-legal-search-mcp__law_reference（条级引用解析）、mcp__fd-legal-search-mcp__law_semantic_search（法条语义检索）、mcp__fd-legal-search-mcp__law_search / mcp__fd-legal-search-mcp__law_read（法规全文与效力状态）、mcp__fd-legal-search-mcp__wenshu_search / mcp__fd-legal-search-mcp__wenshu_read（类案）、law-bench 条款装配与三重评审工具面（按 tool_search 确认后调用）
   改述说明：方法论取自上列 MIT 源，数据获取与处理环节已替换为自有数据工具；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
 -->
@@ -115,7 +115,7 @@ description: 中国法合同审查。判定合同适用中国大陆法后，加�
 |---|---|---|
 | **精确法条核验** | `mcp__fd-legal-search-mcp__law_reference` | 条级引用解析，输入法律名称 + 条文号，返回条文原文；覆盖 32,296 部。用于"《民法典》第五百七十七条"这类精确锚点。 |
 | **法条语义检索** | `mcp__fd-legal-search-mcp__law_semantic_search` | 不知道条号时按法律问题/表述语义检索候选条文，再回 `law_reference` 取原文定条号。 |
-| **法规全文与效力状态** | `mcp__fd-find-data-business-mcp__law_search`（`title_query` 按标题模糊匹配，`category` 可过滤法律/行政法规/地方性法规/部门规章，返回 id/标题/类别/**效力状态**/发布日期）→ `mcp__fd-find-data-business-mcp__law_read`（取 `law_search` 返回的 `id` 读全文） | **效力锚定唯一通道**（效力判定规则见内核第一节第 3 条）。 |
+| **法规全文与效力状态** | `mcp__fd-legal-search-mcp__law_search`（`title_query` 按标题模糊匹配，`category` 可过滤法律/行政法规/地方性法规/部门规章，返回 id/标题/类别/**效力状态**/发布日期）→ `mcp__fd-legal-search-mcp__law_read`（取 `law_search` 返回的 `id` 读全文） | **效力锚定唯一通道**（效力判定规则见内核第一节第 3 条）。 |
 | **条款装配与三重评审** | law-bench 合同智能平台（服务器名 `law-bench`，52 工具）：按 law-bench **条款装配 / 三重评审**（法律 / 商业 / 完整性）工具面调用，**不确定具体工具名时先用 `tool_search` 查询确认，不要编造工具名**。 | 用于：规范条款措辞比对、改后条款全文的装配底稿、对问题清单做法律-商业-完整性三重评审。 |
 | **类案（条款效力争议）** | `mcp__fd-legal-search-mcp__wenshu_search`（`title_query` 案由/当事人/关键词，可加 `doc_type`、`province`、`start_year`、`end_year`，`limit` 默认 50）→ `mcp__fd-legal-search-mcp__wenshu_read`（`doc_id` 读全文） | 类案用于判断条款效力争议与裁判尺度。**本数据源为标题匹配检索**，语义相近但标题不含关键词的类案会漏检——本技能的换搜维度：条号 / 案由 / 条款类型 / 行业词各试一遍（换搜规程见内核第一节第 6 条）。 |
 

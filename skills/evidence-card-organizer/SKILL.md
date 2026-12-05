@@ -8,7 +8,7 @@ description: 证据卡片提取与材料清单整理（立案材料整理技能�
   source_skill: case-evidence-cards
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read
+  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read
   改述说明：方法论取自上列 MIT 源（证据卡片字段体系、双视图输出、聊天记录发言者识别规则、证据关系推断四类关联、律师复核红线），
   数据获取环节已替换为自有法律检索数据源（要件对应的法条锚定与效力校验、同类案件举证与认证口径的类案参照）；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
@@ -29,7 +29,7 @@ description: 证据卡片提取与材料清单整理（立案材料整理技能�
 | 用途 | 工具 | 不可用时 |
 |---|---|---|
 | 要件对应法条锚定 | `mcp__fd-legal-search-mcp__law_semantic_search` + `mcp__fd-legal-search-mcp__law_reference` | 走降级段 |
-| 法规效力校验 | `mcp__fd-find-data-business-mcp__law_search` / `mcp__fd-find-data-business-mcp__law_read` | 不标注"现行有效" |
+| 法规效力校验 | `mcp__fd-legal-search-mcp__law_search` / `mcp__fd-legal-search-mcp__law_read` | 不标注"现行有效" |
 | 同类案件举证/认证口径参照 | `mcp__fd-legal-search-mcp__wenshu_search` / `mcp__fd-legal-search-mcp__wenshu_read` | 不引用案号 |
 
 在回复开头用一行说明本轮哪些数据源**已连接**、哪些**未连接**。
@@ -79,7 +79,7 @@ description: 证据卡片提取与材料清单整理（立案材料整理技能�
 
 1. 用 `mcp__fd-legal-search-mcp__law_semantic_search`（参数 `query` 争点描述，`top_k` 控制条数）取候选法条；
 2. 用 `mcp__fd-legal-search-mcp__law_reference`（参数 `citation`，如"《中华人民共和国民法典》第六百七十九条"）解析出请求权/抗辩基础的条文原文；
-3. 用 `mcp__fd-find-data-business-mcp__law_search`（参数 `title_query`）确认该法规**效力状态**，必要时用 `mcp__fd-find-data-business-mcp__law_read`（参数取返回的 `id`）核对全文。
+3. 用 `mcp__fd-legal-search-mcp__law_search`（参数 `title_query`）确认该法规**效力状态**，必要时用 `mcp__fd-legal-search-mcp__law_read`（参数取返回的 `id`）核对全文。
 
 输出要件—证据对照表：
 

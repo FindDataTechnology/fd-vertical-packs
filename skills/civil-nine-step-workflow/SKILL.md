@@ -8,7 +8,7 @@ description: 民事案件九步法会话版（请求权基础 + 要件审判九�
   source_skill: case-os（总控）、case-s1-fixed-claim、case-s2-claim-basis、case-s3-defense、case-s4-elements、case-s5-case-search、case-s6-dispute-matrix、case-s7-burden、case-s8-fact-finding、case-s9-judgment-predict、case-s10-hallucination
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_semantic_search、mcp__fd-legal-search-mcp__law_reference、mcp__fd-find-data-business-mcp__law_search、mcp__fd-find-data-business-mcp__law_read、mcp__fd-legal-search-mcp__wenshu_search、mcp__fd-legal-search-mcp__wenshu_read、mcp__fd-legal-search-mcp__guide_cases_search、mcp__fd-legal-search-mcp__guide_cases_read
+  data_binding: mcp__fd-legal-search-mcp__law_semantic_search、mcp__fd-legal-search-mcp__law_reference、mcp__fd-legal-search-mcp__law_search、mcp__fd-legal-search-mcp__law_read、mcp__fd-legal-search-mcp__wenshu_search、mcp__fd-legal-search-mcp__wenshu_read、mcp__fd-legal-search-mcp__guide_cases_search、mcp__fd-legal-search-mcp__guide_cases_read
   改述说明：方法论取自上列 MIT 源，数据获取与处理环节已替换为自有数据工具；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
 -->
@@ -34,8 +34,8 @@ description: 民事案件九步法会话版（请求权基础 + 要件审判九�
 ### 法条检索（首选）
 
 1. `mcp__fd-legal-search-mcp__law_semantic_search` — 法规语义检索（24.7 万 chunks）。按争点/要件语义找法，适合"不知道是哪部法哪一条"的找法场景。
-2. `mcp__fd-find-data-business-mcp__law_search` — 按法规标题匹配（参数 `title_query`，可用 `category` 过滤法律/行政法规/地方性法规/部门规章），返回候选法规列表（含 id、标题、类别、**效力状态"有效/失效"**、发布日期）。
-3. `mcp__fd-find-data-business-mcp__law_read` — 按 `id` 读法规全文与元数据，据此提取适用条文文本。
+2. `mcp__fd-legal-search-mcp__law_search` — 按法规标题匹配（参数 `title_query`，可用 `category` 过滤法律/行政法规/地方性法规/部门规章），返回候选法规列表（含 id、标题、类别、**效力状态"有效/失效"**、发布日期）。
+3. `mcp__fd-legal-search-mcp__law_read` — 按 `id` 读法规全文与元数据，据此提取适用条文文本。
 4. `mcp__fd-legal-search-mcp__law_reference` — 条级引用解析（覆盖 32,296 部法规）。把"《民法典》第577条"这类引用解析到具体条文，用于复验与反查。
 
 **法条引用写法**：法律名称 + 条文号 + 效力状态 + 文本来源（工具名），效力状态取 `law_search` 返回的 `status` 字段（效力核验与引用格式的通用规则见内核第一节第 3、10 条）。
@@ -105,7 +105,7 @@ description: 民事案件九步法会话版（请求权基础 + 要件审判九�
 
 **执行**：
 1. 逐项请求权找法：法律名称 + 条款号 + 条文具体内容。所有依据必须进入本步的"法律依据清单"，不得只在散文中提及。
-2. **法条复验（强制）**：对每条依据，用 `mcp__fd-legal-search-mcp__law_semantic_search` 或 `mcp__fd-legal-search-mcp__law_reference` 反查条文存在性与条号，用 `mcp__fd-find-data-business-mcp__law_search` 核法规效力状态，用 `mcp__fd-find-data-business-mcp__law_read` 读全文取条文文本。复验结论逐条标注（存在/内容匹配/效力状态/来源工具）。
+2. **法条复验（强制）**：对每条依据，用 `mcp__fd-legal-search-mcp__law_semantic_search` 或 `mcp__fd-legal-search-mcp__law_reference` 反查条文存在性与条号，用 `mcp__fd-legal-search-mcp__law_search` 核法规效力状态，用 `mcp__fd-legal-search-mcp__law_read` 读全文取条文文本。复验结论逐条标注（存在/内容匹配/效力状态/来源工具）。
 3. **法条性质鉴别**（供 S4 使用）：
    - **完全性法条**：含构成要件要素（主体、行为、结果、因果关系）+ 法律效果要素（权利、义务、责任），可作裁判直接依据 → 可用于 S4 要件拆解。
    - **倡导性法条**：仅宣示价值或原则，无具体构成要件、无明确法律效果，需经其他完全性法条实现 → **不可作请求权基础**，标记 `needs_replacement: true` 并提示律师寻找替代性完全性法条。
@@ -262,8 +262,8 @@ description: 民事案件九步法会话版（请求权基础 + 要件审判九�
 2. 对每条引用：
    - 用 `mcp__fd-legal-search-mcp__law_semantic_search` 检索条文是否存在；
    - 用 `mcp__fd-legal-search-mcp__law_reference` 做条级引用解析，核对法律名称与条号是否对应；
-   - 用 `mcp__fd-find-data-business-mcp__law_search` 核法规效力状态（有效/失效）；
-   - 用 `mcp__fd-find-data-business-mcp__law_read` 读全文，核对引用的条文文本与工具返回是否一致。
+   - 用 `mcp__fd-legal-search-mcp__law_search` 核法规效力状态（有效/失效）；
+   - 用 `mcp__fd-legal-search-mcp__law_read` 读全文，核对引用的条文文本与工具返回是否一致。
 3. 逐条记录：引用出处（步骤）| 引用内容 | 是否存在 | 条号是否对应 | 效力状态 | 文本是否一致 | 结论（✅ 通过 / ❌ 幻觉 / ⚠️ 未核实）。
 4. **关联解释铁律**：引主条必须连带查关联司法解释；漏引记入"漏引关联解释"清单并作 HIGH 风险预警（漏引可能导致论证路径错误，由律师确认是否影响论证）。
 5. **降级时的处理**：工具不可用导致某条未核实 → 一律记 `⚠️ 未核实` 并计入阻断考量，**不得默认通过**。

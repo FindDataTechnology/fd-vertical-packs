@@ -8,7 +8,7 @@ description: 民商事诉讼文书起草（起诉状/答辩状/证据目录）�
   source_skill: case-filing-gen
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__guide_cases_search, mcp__fd-legal-search-mcp__guide_cases_read, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read
+  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__guide_cases_search, mcp__fd-legal-search-mcp__guide_cases_read, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read
   改述说明：方法论取自上列 MIT 源（要点清单 → 律师确认 → 生成 → 修改追问的红线流程，及起诉状/保全/担保/授权等文书骨架），
   数据获取环节已替换为自有法律检索数据源（法条语义检索与条级解析、法规效力校验、裁判文书类案、指导案例）；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
@@ -34,7 +34,7 @@ description: 民商事诉讼文书起草（起诉状/答辩状/证据目录）�
 |---|---|---|
 | 法条语义检索 | `mcp__fd-legal-search-mcp__law_semantic_search` | 走阶段 2 降级段 |
 | 条级引用解析 | `mcp__fd-legal-search-mcp__law_reference` | 走阶段 2 降级段 |
-| 法规效力校验 | `mcp__fd-find-data-business-mcp__law_search` / `mcp__fd-find-data-business-mcp__law_read` | 法条不得标注"现行有效" |
+| 法规效力校验 | `mcp__fd-legal-search-mcp__law_search` / `mcp__fd-legal-search-mcp__law_read` | 法条不得标注"现行有效" |
 | 类案检索 | `mcp__fd-legal-search-mcp__wenshu_search` / `mcp__fd-legal-search-mcp__wenshu_read` | 文书不引用任何案号 |
 | 指导案例 | `mcp__fd-legal-search-mcp__guide_cases_search` / `mcp__fd-legal-search-mcp__guide_cases_read` | 不引用指导案例 |
 
@@ -56,7 +56,7 @@ description: 民商事诉讼文书起草（起诉状/答辩状/证据目录）�
 
 1. `mcp__fd-legal-search-mcp__law_semantic_search`（参数 `query` 自然语言争点描述，`top_k` 控制条数）拿到候选法条切片。
 2. 拿到明确引用串后，用 `mcp__fd-legal-search-mcp__law_reference`（参数 `citation`，如"《中华人民共和国民法典》第六百七十五条"）做条级解析，取回条文原文与定位。
-3. 用 `mcp__fd-find-data-business-mcp__law_search`（参数 `title_query` 法规标题，可用 `category` 过滤法律/行政法规/司法解释/地方性法规）取得该法规的**效力状态**，必要时用 `mcp__fd-find-data-business-mcp__law_read`（参数取 `law_search` 返回的 `id`）读取全文核对。
+3. 用 `mcp__fd-legal-search-mcp__law_search`（参数 `title_query` 法规标题，可用 `category` 过滤法律/行政法规/司法解释/地方性法规）取得该法规的**效力状态**，必要时用 `mcp__fd-legal-search-mcp__law_read`（参数取 `law_search` 返回的 `id`）读取全文核对。
 
 引用格式：法律名称 + 条文号 + 效力状态 + 检索来源；效力状态的取得方式见第 2 点走 `law_search` 取 `status`。
 

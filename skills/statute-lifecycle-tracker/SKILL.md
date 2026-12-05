@@ -8,7 +8,7 @@ description: 法规效力生命周期追踪与所在层级查证。当用户要�
   source_skill: legal-research（references/10-retrieval-core.md 检索核验底座、49-citation-disclaimer.md 引证与效力）
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read, mcp__fd-find-data-business-mcp__legal_docs_search
+  data_binding: mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read, mcp__fd-legal-search-mcp__legal_docs_search
   改述说明：方法论取自上列 MIT 源（效力核验、来源采信层级、强制核验触发、防编造），
   数据获取与处理环节已替换为自有数据工具（法规目录 32,296 部 + 五源语料变更窗口）；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
@@ -48,7 +48,7 @@ description: 法规效力生命周期追踪与所在层级查证。当用户要�
 
 ## 阶段 1：效力状态核验（本技能主路径）
 
-对每个对象调 `mcp__fd-find-data-business-mcp__law_search`（`title_query` 按标题匹配，`category` 可过滤），再用返回的 `id` 调 `law_read(law_id=<上一步的 id>)` 取全文与元数据。
+对每个对象调 `mcp__fd-legal-search-mcp__law_search`（`title_query` 按标题匹配，`category` 可过滤），再用返回的 `id` 调 `law_read(law_id=<上一步的 id>)` 取全文与元数据。
 
 **五档状态口径**（以 `status` 返回值为准，逐条标注）：
 
@@ -84,7 +84,7 @@ description: 法规效力生命周期追踪与所在层级查证。当用户要�
 替代做法（只做检索式盘点）：
 
 ```
-mcp__fd-find-data-business-mcp__legal_docs_search(
+mcp__fd-legal-search-mcp__legal_docs_search(
     title_query=<领域词>, source=<长码，见下表>, doc_type=<可选>, limit=50)
 ```
 

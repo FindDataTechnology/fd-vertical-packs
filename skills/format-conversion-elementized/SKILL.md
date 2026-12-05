@@ -8,7 +8,7 @@ description: 要素式格式转换。当用户上传或粘贴一份传统式法�
   source_skill: format-conversion-elementized
   source_license: n/a（原创，无上游）
   adapted_by: 识律/谦面 lex-scenario-coverage
-  data_binding: mcp__fd-legal-search-mcp__law_reference, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read
+  data_binding: mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read
   改述说明：本技能为原创（非外部源改编），示范文本底稿来自最高人民法院、司法部、中华全国律师协会
   《关于印发部分案件起诉状答辩状示范文本的通知》（2025-06-23，67 类，官方公开发布文本，无版权限制），
   本地提取件见套件 references/elementized-templates/（CATALOG.md 含来源与页码口径）；
@@ -62,7 +62,7 @@ description: 要素式格式转换。当用户上传或粘贴一份传统式法�
 
 原文引用了法条的，按接线契约处理：
 
-- 首选 `mcp__fd-legal-search-mcp__law_reference`（条级解析）或 `mcp__fd-find-data-business-mcp__law_search`（效力状态）核验条号与效力；`status` 非"有效"的版本标注"原文引用的该版本已非现行有效"，**不替换、不改写**——保留原文引用并在来源标注中提示。
+- 首选 `mcp__fd-legal-search-mcp__law_reference`（条级解析）或 `mcp__fd-legal-search-mcp__law_search`（效力状态）核验条号与效力；`status` 非"有效"的版本标注"原文引用的该版本已非现行有效"，**不替换、不改写**——保留原文引用并在来源标注中提示。
 - 数据源未连接：按 `legal-skill-presets` 诚实降级契约标注 `[模型知识-未验证]`，并在 ⚠️审查备注披露一次。
 - 原文没有法律依据的：**不代为新增**（转换不是审查），可在备注提示"示范文本不含法条栏，原诉状亦未引用法条"。
 

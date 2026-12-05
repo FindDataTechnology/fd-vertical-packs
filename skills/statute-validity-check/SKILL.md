@@ -8,7 +8,7 @@ description: 法条检索与效力核查。当用户要查某法条原文、核�
   source_skill: legal-research（references/10-retrieval-core.md 检索核验底座、49-citation-disclaimer.md 引证格式）
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read
+  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read
   改述说明：方法论取自上列 MIT 源（三轮检索、来源采信层级、强制核验触发、前提核实、防编造），
   数据获取与处理环节已替换为自有数据工具（识律 law_chunks_v2 语义库 + 法规目录）；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
@@ -105,8 +105,8 @@ mcp__fd-legal-search-mcp__law_reference(citation="《中华人民共和国民法
 
 `law_semantic_search` 返回的 chunk 自带 `law_status` 快照字段，但**效力判定一律以 `law_search` 的返回为准**：
 
-1. 取语义召回的 `title`，调 `mcp__fd-find-data-business-mcp__law_search(title_query=<法规标题>, category=<可选：法律/行政法规/司法解释/部门规章/地方性法规>)`，取得候选列表（含 `id`、`title`、`category`、`type`、**`status`**、`publish`、`expiry`）。
-2. 用 `mcp__fd-find-data-business-mcp__law_read(law_id=<上一步返回的 id>)` 读取全文与元数据，**提取条文原文以它为准**。
+1. 取语义召回的 `title`，调 `mcp__fd-legal-search-mcp__law_search(title_query=<法规标题>, category=<可选：法律/行政法规/司法解释/部门规章/地方性法规>)`，取得候选列表（含 `id`、`title`、`category`、`type`、**`status`**、`publish`、`expiry`）。
+2. 用 `mcp__fd-legal-search-mcp__law_read(law_id=<上一步返回的 id>)` 读取全文与元数据，**提取条文原文以它为准**。
 3. 该法规存在多个版本命中时，**逐条记录各自 `status`**，只把 `status == "有效"` 的那一条作为现行法引用。
 
 ### 3.3 效力状态七级判定
@@ -209,7 +209,7 @@ mcp__fd-legal-search-mcp__law_reference(citation="《中华人民共和国民法
 《中华人民共和国劳动合同法》第八十七条（施行：2008-01-01，效力状态：有效）
   原文：用人单位违反本法规定解除或者终止劳动合同的，应当依照本法第四十七条规定的
         经济补偿标准的二倍向劳动者支付赔偿金。
-  来源：mcp__fd-find-data-business-mcp__law_read(law_id=…) · provenance: source=law_db.laws
+  来源：mcp__fd-legal-search-mcp__law_read(law_id=…) · provenance: source=law_db.laws
   [工具核验：法条语义库/第87条/2026-10-09]
 ```
 

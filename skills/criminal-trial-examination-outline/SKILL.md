@@ -8,7 +8,7 @@ description: 庭审发问与举证质证提纲（识律刑事辩护套件原子�
   source_skill: criminal-trial-examination
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__guide_cases_search, mcp__fd-legal-search-mcp__guide_cases_read, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read
+  data_binding: mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read, mcp__fd-legal-search-mcp__wenshu_search, mcp__fd-legal-search-mcp__wenshu_read, mcp__fd-legal-search-mcp__guide_cases_search, mcp__fd-legal-search-mcp__guide_cases_read, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read
   改述说明：方法论取自上列 MIT 源（庭审发问与举证质证：模块A 庭前会议提纲 + 非法证据排除申请书、模块B 公诉人发问预判 / 辩护人发问三原则与三类模板 / 交叉询问问题树 / 辩方举证提纲 / 逐份质证意见书面版与口述版，以及质证指令卡、当事人应答三板斧、总-分-总质证法三个实战工具），数据获取与处理环节已替换为自有数据工具；源仓的目录结构、hook 脚本、JSON frontmatter、Word 出厂流程与 references 外部依赖一律丢弃，只保留方法论与红线；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
 -->
@@ -104,7 +104,7 @@ description: 庭审发问与举证质证提纲（识律刑事辩护套件原子�
 
 1. `mcp__fd-legal-search-mcp__law_semantic_search`（`query` 用自然语言描述争点，如"非法证据排除的举证责任分配"；`top_k` 默认 10）做语义检索，取条级 chunk。
 2. 已知条号时用 `mcp__fd-legal-search-mcp__law_reference`（`citation` 用"《刑事诉讼法》第五十六条"形态）解析到条级定位，`article.excerpt` 即条文原文。（条文以工具返回为准的规则见内核第一节第 2 条）
-3. **效力核验**：`mcp__fd-find-data-business-mcp__law_search`（`title_query`，可选 `category` 过滤）取候选法规与 `status`，再 `mcp__fd-find-data-business-mcp__law_read`（取返回 `id`）读全文。**`status` 非"有效"不得作为现行法引用。**
+3. **效力核验**：`mcp__fd-legal-search-mcp__law_search`（`title_query`，可选 `category` 过滤）取候选法规与 `status`，再 `mcp__fd-legal-search-mcp__law_read`（取返回 `id`）读全文。**`status` 非"有效"不得作为现行法引用。**
 4. 争议法律适用问题另调 `mcp__fd-legal-search-mcp__guide_cases_search`（`title_query`，可选 `doc_type`、`reference_status`）检索指导案例，命中后 `mcp__fd-legal-search-mcp__guide_cases_read`（取 `case_id`）读全文。（失效指导案例不得援引的规则见内核第一节第 4 条）
 
 **降级**：按内核第二节形态甲执行——本技能改为给出**候选条款清单**并逐条标注后继续，不产出正式提纲。

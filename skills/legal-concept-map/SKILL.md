@@ -85,8 +85,8 @@ mcp__fd-legal-search-mcp__law_reference(citation="《中华人民共和国民法
 条文给出的是规范骨架，五源语料补**适用口径与权威解读**：
 
 ```
-mcp__fd-find-data-business-mcp__legal_docs_search(title_query=<概念关键词>, source=<五源代码，可选>, doc_type=<可选>, limit=50)
-mcp__fd-find-data-business-mcp__legal_docs_read(doc_id=<上一步返回的 doc_id>)
+mcp__fd-legal-search-mcp__legal_docs_search(title_query=<概念关键词>, source=<五源代码，可选>, doc_type=<可选>, limit=50)
+mcp__fd-legal-search-mcp__legal_docs_read(doc_id=<上一步返回的 doc_id>)
 ```
 
 > 通道纪律：语料走**已接线通道**（见阶段 0 的通道说明），`fd-find-data-business-mcp` 与 `fd-legal-search-mcp` 两侧皆可，任选其一并保持整轮一致。

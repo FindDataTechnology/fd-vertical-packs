@@ -8,7 +8,7 @@ description: 五源法律语料检索与口径对照。当用户要查部门规�
   source_skill: legal-research（references/10-retrieval-core.md 检索核验底座）
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-find-data-business-mcp__legal_docs_search, mcp__fd-find-data-business-mcp__legal_docs_read
+  data_binding: mcp__fd-legal-search-mcp__legal_docs_search, mcp__fd-legal-search-mcp__legal_docs_read
   optional_binding: mcp__fd-legal-search-mcp__legal_docs_search, mcp__fd-legal-search-mcp__legal_docs_read（同名等价工具，两侧均已接线）
   改述说明：方法论取自上列 MIT 源（三轮检索、来源采信层级、强制核验触发、前提核实、防编造），
   数据获取与处理环节已替换为自有数据工具（五源语料 47,261 篇（2026-10-22 实测））；语料通道两侧同名工具均已接线且语义等价；
@@ -58,9 +58,9 @@ description: 五源法律语料检索与口径对照。当用户要查部门规�
 3. **轮 3 · 收窄/去噪**：加发文机关、领域词或年份限定，排除相邻主题。
 
 ```
-mcp__fd-find-data-business-mcp__legal_docs_search(
+mcp__fd-legal-search-mcp__legal_docs_search(
     title_query=<检索词>, source=<上表代码>, doc_type=<可选>, limit=50)
-mcp__fd-find-data-business-mcp__legal_docs_read(doc_id=<上一步返回的 doc_id>)
+mcp__fd-legal-search-mcp__legal_docs_read(doc_id=<上一步返回的 doc_id>)
 ```
 
 每轮记录：检索式、source、命中数、采用条目；**无命中也要记录**并如实写"该检索式在 <source> 下无命中"。

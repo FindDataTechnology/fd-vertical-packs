@@ -8,7 +8,7 @@ description: 劳动补偿金与经济补偿金计算器（识律劳动法套件�
   source_skill: labor-os / labor-arbitration（取材流程与请求项骨架；计算算法本身不在源文）
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read, mcp__fd-find-data-business-mcp__read, mcp__fd-find-data-business-mcp__read_range, mcp__fd-find-data-business-mcp__ai_search, mcp__fd-find-data-business-mcp__list_concepts
+  data_binding: mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read, mcp__fd-find-data-business-mcp__read, mcp__fd-find-data-business-mcp__read_range, mcp__fd-find-data-business-mcp__ai_search, mcp__fd-find-data-business-mcp__list_concepts
   取材来源如实说明：源仓 labor-os / labor-arbitration 只提供劳动争议的流程骨架与请求项归类（点名做"N / 2N / 补偿"计算），**并未含补偿金的具体算法与封顶规则**。
   本技能的计算算法取自《中华人民共和国劳动合同法》第四十七条等现行法律的通行算法（经济补偿按工作年限每满一年支付一个月工资、六个月以上不满一年按一年计、不满六个月按半个月；月工资高于本地区上年度职工月平均工资三倍的按三倍数额支付且年限最高不超过十二年；违法解除按经济补偿标准的二倍支付）。
   数据获取与处理环节（法条锚定、统计基数取数）已全部替换为自有数据工具；
@@ -35,7 +35,7 @@ description: 劳动补偿金与经济补偿金计算器（识律劳动法套件�
 | 通道 | 工具 | 不可用时的处置 |
 |---|---|---|
 | 法条锚定 | `mcp__fd-legal-search-mcp__law_reference` / `law_semantic_search` | 按内核「形态甲」降级标注后继续给计算式骨架 |
-| 效力核验 | `mcp__fd-find-data-business-mcp__law_search` / `law_read` | 同上；引用的条文标注〔待核〕，不作现行法援引 |
+| 效力核验 | `mcp__fd-legal-search-mcp__law_search` / `law_read` | 同上；引用的条文标注〔待核〕，不作现行法援引 |
 | 统计基数 | `mcp__fd-find-data-business-mcp__read` / `read_range` / `ai_search` / `list_concepts` | 按内核「形态乙」中止所有依赖该基数的计算项，输出第 3 步中止块，只交付不含该基数的项目 |
 
 ### 0.2 采集输入（缺失即列入"待补参数清单"，不猜）
@@ -61,7 +61,7 @@ description: 劳动补偿金与经济补偿金计算器（识律劳动法套件�
    - 逐项锚定：经济补偿的年限与月数规则、月工资定义与三倍封顶、违法解除的二倍赔偿、代通知金（额外支付一个月工资）情形、二倍工资、加班费倍数、年休假工资报酬倍数。
    - 工具返回 `not_found` 时，写"该引用未在法规目录解析到条级定位（不猜测）"。
 2. **语义补充** —— 条号不确定时先调 `mcp__fd-legal-search-mcp__law_semantic_search`（`query` 用自然语言，如"经济补偿的月工资高于本地区上年度职工月平均工资三倍的计算规则"），从命中的条级 chunk 确定条号，再走第 1 步的条级解析。
-3. **效力核验** —— 调 `mcp__fd-find-data-business-mcp__law_search`（`title_query`，`category` 可过滤）取候选法规与其 `status`，再调 `mcp__fd-find-data-business-mcp__law_read`（取返回的 `id`）读全文与元数据；**效力判定以 `law_search` 返回的 `status` 为准**（语义检索 payload 里的 `law_status` 是快照字段，不作效力依据）。
+3. **效力核验** —— 调 `mcp__fd-legal-search-mcp__law_search`（`title_query`，`category` 可过滤）取候选法规与其 `status`，再调 `mcp__fd-legal-search-mcp__law_read`（取返回的 `id`）读全文与元数据；**效力判定以 `law_search` 返回的 `status` 为准**（语义检索 payload 里的 `law_status` 是快照字段，不作效力依据）。
 
 （条文以工具返回为准、不得凭记忆改写补全的通用规则见正文末尾「内核不变式」一节，本节省略。）
 

@@ -8,11 +8,11 @@ description: 人身损害赔偿计算器（识律劳动法套件原子技能，�
   source_skill: labor-os / labor-arbitration（取材劳动争议套件定位与请求项骨架；人身损害赔偿算法不在源文）
   source_license: MIT
   adapted_by: 识律/谦面 adapt-legal-skills-to-facet-presets
-  data_binding: mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-find-data-business-mcp__law_search, mcp__fd-find-data-business-mcp__law_read, mcp__fd-find-data-business-mcp__read, mcp__fd-find-data-business-mcp__read_range, mcp__fd-find-data-business-mcp__ai_search, mcp__fd-find-data-business-mcp__list_concepts
+  data_binding: mcp__fd-legal-search-mcp__law_reference, mcp__fd-legal-search-mcp__law_semantic_search, mcp__fd-legal-search-mcp__law_search, mcp__fd-legal-search-mcp__law_read, mcp__fd-find-data-business-mcp__read, mcp__fd-find-data-business-mcp__read_range, mcp__fd-find-data-business-mcp__ai_search, mcp__fd-find-data-business-mcp__list_concepts
   取材来源如实说明：源仓 labor-os / labor-arbitration 只提供劳动争议套件的流程骨架与请求项归类，**未含人身损害赔偿的算法**。
   本技能的赔偿项目与计算标准取自《中华人民共和国民法典》第一千一百七十九条及最高人民法院《关于审理人身损害赔偿案件适用法律若干问题的解释》所确立的通行算法
   （医疗费据实结算；误工费按误工时间 × 收入状况；护理费、交通费、住院伙食补助费、营养费按法定/当地口径；残疾赔偿金 = 受诉法院所在地上一年度城镇居民人均可支配收入 × 赔偿年限 × 伤残赔偿系数；死亡赔偿金 = 同上基数 × 赔偿年限；丧葬费 = 受诉法院所在地上一年度职工月平均工资 × 6 个月；被扶养人生活费按人均消费支出 × 年限 ÷ 扶养人数），项目与条号均不以本文件定稿，
-  算法表述**不以模型记忆定稿**——每个项目、每个系数、每个年限在产出前必须经 `mcp__fd-legal-search-mcp__law_reference` / `mcp__fd-find-data-business-mcp__law_read` 锚定现行条文原文与效力状态。
+  算法表述**不以模型记忆定稿**——每个项目、每个系数、每个年限在产出前必须经 `mcp__fd-legal-search-mcp__law_reference` / `mcp__fd-legal-search-mcp__law_read` 锚定现行条文原文与效力状态。
   数据获取与处理环节（法条锚定、统计基数取数）已全部替换为自有数据工具；
   源文本版权归原作者，本改编件按 MIT 条款保留上述声明。
 -->
@@ -37,7 +37,7 @@ description: 人身损害赔偿计算器（识律劳动法套件原子技能，�
 | 通道 | 工具 | 不可用时的处置 |
 |---|---|---|
 | 法条锚定 | `mcp__fd-legal-search-mcp__law_reference` / `law_semantic_search` | 按内核「形态甲」降级标注后继续给计算式骨架 |
-| 效力核验 | `mcp__fd-find-data-business-mcp__law_search` / `law_read` | 同上；引用的条文标注〔待核〕，不作现行法援引 |
+| 效力核验 | `mcp__fd-legal-search-mcp__law_search` / `law_read` | 同上；引用的条文标注〔待核〕，不作现行法援引 |
 | 统计基数 | `mcp__fd-find-data-business-mcp__read` / `read_range` / `ai_search` / `list_concepts` | 按内核「形态乙」中止所有依赖该基数的计算项，输出第 3 步中止块，只交付不含该基数的项目 |
 
 ### 0.2 采集输入（缺失即列入"待补参数清单"，不猜）
@@ -65,7 +65,7 @@ description: 人身损害赔偿计算器（识律劳动法套件原子技能，�
    - 逐项锚定：医疗费、误工费、护理费、交通费、住院伙食补助费、营养费、残疾赔偿金、残疾辅助器具费、丧葬费、死亡赔偿金、被扶养人生活费、精神损害抚慰金各自的请求权基础与计算标准。
    - 工具返回 `not_found` 时写"该引用未在法规目录解析到条级定位（不猜测）"。
 2. **语义补充** —— 条号不确定时先调 `mcp__fd-legal-search-mcp__law_semantic_search`（`query` 用自然语言，如"残疾赔偿金 城镇居民人均可支配收入 二十年 六十周岁以上年龄每增加一岁减少一年"），从命中条级 chunk 确定条号，再走条级解析。
-3. **效力核验** —— 调 `mcp__fd-find-data-business-mcp__law_search`（`title_query`，`category` 可过滤）取候选法规与其 `status`，再调 `mcp__fd-find-data-business-mcp__law_read`（取返回的 `id`）读全文与元数据；**效力判定以 `law_search` 返回的 `status` 为准**（语义检索 payload 里的 `law_status` 是快照字段，不作效力依据）。司法解释存在"已被修正/已被新解释取代"情形的，必须取现行版本。
+3. **效力核验** —— 调 `mcp__fd-legal-search-mcp__law_search`（`title_query`，`category` 可过滤）取候选法规与其 `status`，再调 `mcp__fd-legal-search-mcp__law_read`（取返回的 `id`）读全文与元数据；**效力判定以 `law_search` 返回的 `status` 为准**（语义检索 payload 里的 `law_status` 是快照字段，不作效力依据）。司法解释存在"已被修正/已被新解释取代"情形的，必须取现行版本。
 
 （条文以工具返回为准、不得凭记忆改写补全的通用规则见正文末尾「内核不变式」一节，本节省略。）
 
